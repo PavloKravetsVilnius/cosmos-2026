@@ -1,10 +1,10 @@
 {
-  "name": "untitled",
+  "name": "cosmos-nasa-explorer",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
-  "private": true
+  "description": "Optional zero-dependency unit tests for the Cosmos student project"
 }

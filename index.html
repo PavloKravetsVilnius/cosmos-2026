@@ -1,96 +1,233 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cosmos — Astronomy Picture of the Day</title>
+  <meta name="theme-color" content="#080d1a">
+  <meta name="description" content="Explore astronomy pictures, search NASA's image library, and save your favourite views of the universe.">
+  <title>Cosmos — Explore the Universe</title>
+  <link rel="preconnect" href="https://images-assets.nasa.gov">
+  <link rel="preconnect" href="https://images-api.nasa.gov">
+  <link rel="preconnect" href="https://science.nasa.gov">
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#today" data-view-link="today" aria-label="Cosmos home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>COSMOS<span class="brand-period">.</span></span>
+      </a>
 
-<nav class="navbar" aria-label="Main navigation">
-  <a href="#home" class="brand">🌌 Cosmos</a>
-  <div class="nav-links">
-    <a href="#home" class="nav-link active">Home</a>
-    <a href="#gallery" class="nav-link">Gallery</a>
-  </div>
-</nav>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="#today" data-view-link="today" aria-current="page">Today</a>
+        <a class="nav-link" href="#explore" data-view-link="explore">Explore</a>
+        <a class="nav-link" href="#favorites" data-view-link="favorites">My collection <span id="favorite-count" class="nav-count">0</span></a>
+      </nav>
 
-<main id="main-content" tabindex="-1">
-
-  <section id="home" aria-label="Home">
-    <div class="hero-text">
-      <h1>Explore the universe</h1>
-      <p class="hero-sub">Every day NASA publishes a photograph of our universe, with a short explanation from an astronomer.</p>
+      <label class="theme-picker" for="theme-select">
+        <span class="theme-picker-icon" aria-hidden="true">✦</span>
+        <span class="visually-hidden">Choose a visual theme</span>
+        <select id="theme-select" name="theme" aria-label="Choose a visual theme">
+          <optgroup label="Classic">
+            <option value="dark">🌌 Cosmic night</option>
+            <option value="light">☀️ Daylight</option>
+          </optgroup>
+          <optgroup label="Seasons">
+            <option value="summer">🌻 Summer</option>
+            <option value="autumn">🍂 Autumn</option>
+            <option value="winter">❄️ Winter</option>
+            <option value="spring">🌸 Spring</option>
+          </optgroup>
+          <optgroup label="Special editions">
+            <option value="halloween">🎃 Halloween</option>
+            <option value="christmas">🎄 Christmas</option>
+          </optgroup>
+        </select>
+      </label>
     </div>
-  </section>
+  </header>
 
-  <section id="gallery" aria-label="Latest pictures">
-    <div class="grid">
-
-      <article class="picture-card">
-        <div class="card-header">
-          <img
-                  src="https://apod.nasa.gov/apod/image/1604/DustAngelNebula_rba1024.jpg"
-                  alt="A Dust Angel Nebula"
-                  loading="lazy"
-          >
-          <button
-                  class="fav-btn"
-                  title="Save to collection"
-                  aria-label="Save to collection"
-          >♡</button>
+  <main id="main-content" class="page-shell" tabindex="-1">
+    <section class="intro-section" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> NASA IMAGE & VIDEO LIBRARY</p>
+        <h1 id="page-title">The universe is<br><span class="gradient-text">closer than you think.</span></h1>
+        <p class="intro-description">Explore the cosmos one image at a time. Discover NASA's astronomy pictures, search the image archive, and keep the views you love.</p>
+        <div class="intro-actions">
+          <a class="button button-primary" href="#explore" data-view-link="explore">Explore the archive <span aria-hidden="true">↗</span></a>
+          <a class="text-action" href="https://apod.nasa.gov/apod/" target="_blank" rel="noopener noreferrer">About Astronomy Picture of the Day <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="card-body">
-          <h2>A Dust Angel Nebula</h2>
-          <p class="picture-date">2016-04-28</p>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="planet planet-main"></div>
+        <div class="planet planet-small"></div>
+        <span class="art-star star-one">✦</span>
+        <span class="art-star star-two">✧</span>
+        <span class="art-star star-three">·</span>
+        <span class="art-label">INFINITE<br>DISCOVERY</span>
+      </div>
+    </section>
+
+    <div id="app-status" class="status-message" role="status" aria-live="polite">Loading NASA astronomy pictures…</div>
+
+    <section class="view-panel" id="today" data-view-panel="today" aria-labelledby="today-heading">
+      <div class="section-heading section-heading-row">
+        <div>
+          <p class="eyebrow">A NEW VIEW EVERY DAY</p>
+          <h2 id="today-heading">Astronomy picture of the day</h2>
+          <p class="section-description">A daily highlight from NASA, with context from astronomers.</p>
+        </div>
+        <form class="date-form" id="date-form">
+          <label for="date-input">Choose a date</label>
+          <div class="date-control">
+            <input id="date-input" name="date" type="date" min="1995-06-16" required>
+            <button class="button button-small button-secondary" type="submit">Load date</button>
+          </div>
+        </form>
+      </div>
+
+      <article class="featured-card" id="today-feature" aria-live="polite">
+        <div class="featured-image-wrap">
+          <img id="today-image" src="https://www.star.ucl.ac.uk/~apod/apod/image/1907/NGC1566_Shatz_960d.jpg" alt="The spiral arms of the NGC 1566 galaxy" width="960" height="951">
+          <span class="image-tag" id="today-media-tag">NASA · APOD</span>
+        </div>
+        <div class="featured-content">
+          <div class="featured-meta"><span id="today-date">2019-07-02</span><span class="meta-separator">/</span><span>FEATURED STORY</span></div>
+          <h3 id="today-title">NGC 1566: The Spanish Dancer Spiral Galaxy</h3>
+          <p id="today-description">A spiral galaxy seen face-on, with winding arms filled with bright young stars and dark dust lanes.</p>
+          <div class="featured-actions">
+            <button class="button button-primary" id="today-details" type="button">View details <span aria-hidden="true">↗</span></button>
+            <button class="button button-quiet" id="today-favorite" type="button" aria-pressed="false">♡ <span>Save to collection</span></button>
+          </div>
         </div>
       </article>
 
-      <article class="picture-card">
-        <div class="card-header">
-          <img
-                  src="https://apod.nasa.gov/apod/image/0304/moonhalo_mccay.jpg"
-                  alt="A Halo Around the Moon"
-                  loading="lazy"
-          >
-          <button
-                  class="fav-btn"
-                  title="Save to collection"
-                  aria-label="Save to collection"
-          >♡</button>
+      <div class="section-heading compact-heading">
+        <div>
+          <p class="eyebrow">THE ARCHIVE</p>
+          <h2>More from NASA APOD</h2>
         </div>
-        <div class="card-body">
-          <h2>A Halo Around the Moon</h2>
-          <p class="picture-date">2003-04-21</p>
-        </div>
-      </article>
+        <span class="subtle-note">Recent and selected highlights</span>
+      </div>
+      <div class="card-grid" id="apod-gallery" aria-live="polite" aria-busy="false">
+        <!-- Cards are created by JavaScript. The six teacher-template images are used as fallback content. -->
+      </div>
+    </section>
 
-      <article class="picture-card">
-        <div class="card-header">
-          <img
-                  src="https://apod.nasa.gov/apod/image/0411/burnscliff_opportunity.jpg"
-                  alt="Burns Cliff on Mars"
-                  loading="lazy"
-          >
-          <button
-                  class="fav-btn"
-                  title="Save to collection"
-                  aria-label="Save to collection"
-          >♡</button>
-        </div>
-        <div class="card-body">
-          <h2>Burns Cliff on Mars</h2>
-          <p class="picture-date">2004-11-15</p>
-        </div>
-      </article>
+    <section class="view-panel" id="explore" data-view-panel="explore" aria-labelledby="explore-heading" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">GO BEYOND TODAY</p>
+        <h2 id="explore-heading">Explore the universe</h2>
+        <p class="section-description">Search NASA's public image archive by object, mission, place, or keyword.</p>
+      </div>
 
+      <form class="search-panel" id="search-form" role="search" novalidate>
+        <div class="search-input-wrap">
+          <label class="visually-hidden" for="search-input">Search NASA images</label>
+          <span class="search-symbol" aria-hidden="true">⌕</span>
+          <input id="search-input" name="query" type="search" placeholder="Try Andromeda, Saturn, black holes…" autocomplete="off" maxlength="100" aria-describedby="search-error">
+          <button class="button button-primary search-submit" type="submit">Search archive <span aria-hidden="true">↗</span></button>
+        </div>
+        <p id="search-error" class="form-error" role="alert" hidden></p>
+        <div class="search-filters">
+          <label class="filter-field" for="object-category"><span>Object type</span>
+            <select id="object-category" name="category">
+              <option value="">All objects</option>
+              <option value="galaxy">Galaxies</option>
+              <option value="nebula">Nebulae</option>
+              <option value="planet">Planets</option>
+              <option value="moon">Moons</option>
+              <option value="black hole">Black holes</option>
+              <option value="star">Stars</option>
+              <option value="solar system">Solar system</option>
+              <option value="space telescope">Space telescopes</option>
+            </select>
+          </label>
+          <label class="filter-field" for="media-type"><span>Media type</span>
+            <select id="media-type" name="mediaType">
+              <option value="all">Images and videos</option>
+              <option value="image">Images only</option>
+              <option value="video">Videos only</option>
+            </select>
+          </label>
+          <label class="filter-field" for="year-filter"><span>Year</span>
+            <select id="year-filter" name="year">
+              <option value="">Any year</option>
+              <option value="2020">Since 2020</option>
+              <option value="2010">Since 2010</option>
+              <option value="2000">Since 2000</option>
+              <option value="1990">Since 1990</option>
+              <option value="1960">Since 1960</option>
+            </select>
+          </label>
+          <p class="filter-note">Results are supplied by the NASA Image and Video Library.</p>
+        </div>
+      </form>
+
+      <div class="quick-searches" role="group" aria-label="Popular searches">
+        <span>Popular:</span>
+        <button type="button" class="chip" data-query="Andromeda galaxy">Andromeda</button>
+        <button type="button" class="chip" data-query="Crab Nebula">Crab Nebula</button>
+        <button type="button" class="chip" data-query="Saturn Cassini">Saturn</button>
+        <button type="button" class="chip" data-query="Mars rover">Mars</button>
+        <button type="button" class="chip" data-query="James Webb Space Telescope">James Webb</button>
+      </div>
+
+      <div class="results-toolbar">
+        <div>
+          <h3 id="results-heading">Start exploring</h3>
+          <p id="results-summary" class="subtle-note">Search for a cosmic object to see matching images.</p>
+        </div>
+        <span class="result-source">NASA IMAGE LIBRARY</span>
+      </div>
+      <div class="card-grid" id="explorer-results" aria-live="polite" aria-busy="false"></div>
+      <div class="load-more-wrap"><button id="load-more" class="button button-secondary" type="button" hidden>Load more results <span aria-hidden="true">↓</span></button></div>
+    </section>
+
+    <section class="view-panel" id="favorites" data-view-panel="favorites" aria-labelledby="favorites-heading" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">YOUR PERSONAL UNIVERSE</p>
+        <h2 id="favorites-heading">My collection</h2>
+        <p class="section-description">Your saved NASA images stay here on this browser, even after you close the page.</p>
+      </div>
+      <div class="collection-toolbar">
+        <span id="collection-summary" class="subtle-note">0 saved images</span>
+        <button id="clear-favorites" class="button button-quiet danger-action" type="button" hidden>Clear collection</button>
+      </div>
+      <div class="card-grid" id="favorites-grid" aria-live="polite"></div>
+      <div id="empty-favorites" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">♡</div>
+        <h3>Your collection is waiting</h3>
+        <p>Save a picture from Today or Explore and it will appear here.</p>
+        <a class="button button-primary" href="#explore" data-view-link="explore">Find something amazing <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer page-shell">
+    <div class="footer-brand"><span class="brand-mark" aria-hidden="true">✦</span> COSMOS<span class="brand-period">.</span></div>
+    <p>Space imagery and metadata courtesy of NASA. This student project is not affiliated with NASA.</p>
+    <div class="footer-links">
+      <a href="https://images.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA Image Library ↗</a>
+      <a href="https://apod.nasa.gov/apod/" target="_blank" rel="noopener noreferrer">NASA APOD ↗</a>
     </div>
-  </section>
+  </footer>
 
-</main>
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <button class="dialog-close icon-button" id="dialog-close" type="button" aria-label="Close image details">×</button>
+      <div id="detail-content" class="detail-content"></div>
+    </div>
+  </dialog>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
